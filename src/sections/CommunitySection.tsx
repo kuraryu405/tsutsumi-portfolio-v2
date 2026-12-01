@@ -1,7 +1,6 @@
 import { useRef, useState } from "react";
 import { ArrowUpRight } from "@phosphor-icons/react";
 import { FriendOrbit } from "../components/FriendOrbit";
-import { PageCount } from "../components/PageCount";
 import { ResponsiveImage } from "../components/ResponsiveImage";
 import { affiliations, mutualLinks } from "../data/portfolio";
 
@@ -9,11 +8,10 @@ function MobileFriends() {
   return (
     <aside className="mobile-friends" aria-labelledby="mobile-friends-title">
       <div className="mobile-friends-heading">
-        <span>07 / FRIENDS</span>
         <h3 id="mobile-friends-title">FRIENDS</h3>
-        <p>コミュニティからつながった、ものづくりの仲間。</p>
+        <p>コミュニティでつながった友人。</p>
       </div>
-      {mutualLinks.map((friend, index) => {
+      {mutualLinks.map((friend) => {
         const affiliation = affiliations.find(
           (item) =>
             friend.orbit.type === "affiliation" &&
@@ -40,9 +38,6 @@ function MobileFriends() {
               alt=""
             />
             <span>
-              <small>
-                FRIEND / {String(index + 1).padStart(2, "0")}
-              </small>
               <strong>{friend.title}</strong>
               <em>{connection}</em>
             </span>
@@ -83,14 +78,9 @@ export function CommunitySection() {
       aria-labelledby="affiliations-title"
     >
       <div className="section-topline">
-        <span>06 / COMMUNITY</span>
-        <span>MOVE + HOVER THE SIGNAL</span>
+        <span>COMMUNITY</span>
       </div>
-      <h2 id="affiliations-title">
-        ひとりでは、
-        <br />
-        つくれない。
-      </h2>
+      <h2 id="affiliations-title">コミュニティ</h2>
       <div
         className="community-field"
         ref={fieldRef}
@@ -99,14 +89,13 @@ export function CommunitySection() {
       >
         <div className="community-orbit" aria-hidden="true" />
         <div className="community-copy" aria-live="polite">
-          <span>CONNECTED / 0{active + 1}</span>
           <strong>{affiliations[active].title}</strong>
           <p>{affiliations[active].description}</p>
         </div>
         <FriendOrbit
           anchorTitle="コミュニティ全体"
           friends={independentFriends}
-          label="INDEPENDENT"
+          label="FRIENDS"
           variant="system"
         />
         {affiliations.map((item, index) => {
@@ -142,7 +131,6 @@ export function CommunitySection() {
                   alt={`${item.title}のロゴ`}
                 />
                 <span>
-                  <small>AFFILIATION / 0{index + 1}</small>
                   <strong>{item.title}</strong>
                 </span>
                 <ArrowUpRight size={22} weight="bold" />
@@ -156,7 +144,6 @@ export function CommunitySection() {
         })}
         <MobileFriends />
       </div>
-      <PageCount current={6} />
     </section>
   );
 }

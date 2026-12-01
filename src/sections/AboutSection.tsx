@@ -1,5 +1,4 @@
 import { useRef, useState } from "react";
-import { PageCount } from "../components/PageCount";
 import { ResponsiveImage } from "../components/ResponsiveImage";
 import { hobbies } from "../data/portfolio";
 
@@ -38,17 +37,11 @@ export function AboutSection() {
       aria-labelledby="about-title"
     >
       <div className="section-topline dark">
-        <span>05 / OFF THE KEYBOARD</span>
-        <span>HOVER TO PREVIEW / CLICK TO HOLD</span>
+        <span>ABOUT</span>
       </div>
       <div className="about-copy">
-        <h2 id="about-title">
-          コードの外にも、
-          <br />
-          好きがある。
-        </h2>
+        <h2 id="about-title">好きなこと</h2>
         <div className="hobby-description" aria-live="polite">
-          <span>0{active + 1}</span>
           <strong>{hobbies[active].title}</strong>
           <p>{hobbies[active].text}</p>
         </div>
@@ -112,7 +105,6 @@ export function AboutSection() {
           </button>
         ))}
       </div>
-      <PageCount current={5} dark />
     </section>
   );
 }

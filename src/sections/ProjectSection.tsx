@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "@phosphor-icons/react";
-import { PageCount } from "../components/PageCount";
 import { ResponsiveImage } from "../components/ResponsiveImage";
 import { works } from "../data/portfolio";
 import { focusSection, getScrollBehavior } from "../lib/navigation";
@@ -28,7 +27,6 @@ export function ProjectSection({
   const total = order.length;
   const currentWorkIndex = order[safePosition] ?? 0;
   const work = works[currentWorkIndex];
-  const workNumber = String(currentWorkIndex + 1).padStart(2, "0");
 
   const goToPosition = useCallback((position: number) => {
     const next = order[(position + total) % total];
@@ -78,10 +76,9 @@ export function ProjectSection({
       tabIndex={-1}
     >
       <div className="section-topline">
-        <span>04 / PROJECT FOCUS</span>
+        <span>PROJECT</span>
         <span>
-          {String(safePosition + 1).padStart(2, "0")} /{" "}
-          {String(total).padStart(2, "0")}
+          {safePosition + 1} / {total}
         </span>
       </div>
 
@@ -105,20 +102,17 @@ export function ProjectSection({
             <div className="project-scrim" aria-hidden="true" />
           </div>
           <div className="project-card-meta">
-            <span>04 / PROJECT FOCUS</span>
             <span>{work.year}</span>
             <span>{work.type}</span>
           </div>
           <div className="project-card-copy">
-            <p>SELECTED WORK / {workNumber}</p>
             <h2 id={`project-title-${work.slug}`}>{work.title}</h2>
             <strong>{work.detailCopy}</strong>
             <a href={work.href} target="_blank" rel="noreferrer">
-              OPEN SITE <ArrowUpRight size={20} weight="bold" />
+              サイトを開く <ArrowUpRight size={20} weight="bold" />
             </a>
           </div>
         </article>
-
       </div>
 
       <div className="project-controls">
@@ -128,7 +122,7 @@ export function ProjectSection({
           aria-haspopup="dialog"
           onClick={() => indexRef.current?.showModal()}
         >
-          ALL WORKS / INDEX
+          作品一覧
         </button>
         <nav className="project-pager" aria-label="作品ナビゲーション">
           <button
@@ -143,8 +137,7 @@ export function ProjectSection({
             className="project-nav-count"
             aria-label={`${safePosition + 1} / ${total}`}
           >
-            {String(safePosition + 1).padStart(2, "0")} /{" "}
-            {String(total).padStart(2, "0")}
+            {safePosition + 1} / {total}
           </span>
           <button
             className="project-nav-button"
@@ -163,20 +156,17 @@ export function ProjectSection({
             focusSection("about");
           }}
         >
-          SKIP TO ABOUT ↓
+          About へ ↓
         </button>
       </div>
 
       <dialog ref={indexRef} className="project-index" aria-labelledby="project-index-title">
         <div className="project-index-heading">
-          <h3 id="project-index-title">ALL WORKS / INDEX</h3>
+          <h3 id="project-index-title">作品一覧</h3>
           <button type="button" onClick={() => indexRef.current?.close()} aria-label="作品一覧を閉じる">
-            CLOSE ×
+            閉じる ×
           </button>
         </div>
-        <p className="project-index-label">
-          <span>惑星以外からも直接ジャンプできます</span>
-        </p>
         <ul>
           {order.map((workIndex, position) => {
             const item = works[workIndex];
@@ -195,7 +185,7 @@ export function ProjectSection({
                     focusSection("project");
                   }}
                 >
-                  <span>{String(position + 1).padStart(2, "0")}</span>
+                  <span>{position + 1}</span>
                   <strong>{item.title}</strong>
                   <small>{item.type}</small>
                 </button>
@@ -204,8 +194,6 @@ export function ProjectSection({
           })}
         </ul>
       </dialog>
-
-      <PageCount current={4} />
     </section>
   );
 }

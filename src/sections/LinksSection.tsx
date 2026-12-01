@@ -1,5 +1,4 @@
 import { ArrowDown, ArrowUpRight } from "@phosphor-icons/react";
-import { PageCount } from "../components/PageCount";
 import { ResponsiveImage } from "../components/ResponsiveImage";
 import { socialLinks } from "../data/portfolio";
 
@@ -11,16 +10,10 @@ export function LinksSection() {
       aria-labelledby="links-title"
     >
       <div className="section-topline dark">
-        <span>07 / FIND ME ONLINE</span>
-        <span>TOKYO, JAPAN</span>
+        <span>LINKS</span>
       </div>
       <div className="links-heading">
-        <p>NEXT CONNECTION</p>
-        <h2 id="links-title">
-          また、
-          <br />
-          どこかで。
-        </h2>
+        <h2 id="links-title">リンク</h2>
       </div>
       <div className="social-rows">
         {socialLinks.map((link) => (
@@ -42,10 +35,9 @@ export function LinksSection() {
       <div className="links-footer">
         <p>© 2026 TSUTSUMIN</p>
         <a href="#intro">
-          BACK TO TOP <ArrowDown className="upside" size={15} />
+          トップへ戻る <ArrowDown className="upside" size={15} />
         </a>
       </div>
-      <PageCount current={7} dark />
     </section>
   );
 }

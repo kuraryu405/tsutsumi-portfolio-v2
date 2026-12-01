@@ -2,10 +2,6 @@ import { ArrowUpRight } from "@phosphor-icons/react";
 import type { CSSVariables, MutualLink } from "../types/portfolio";
 import { ResponsiveImage } from "./ResponsiveImage";
 
-function formatCount(count: number) {
-  return String(count).padStart(2, "0");
-}
-
 const ORBIT_DURATION_SECONDS = 14;
 
 interface FriendOrbitProps {
@@ -30,7 +26,7 @@ export function FriendOrbit({
     >
       <span className="friend-orbit-path" aria-hidden="true" />
       <span className="friend-orbit-caption" aria-hidden="true">
-        {label} / {formatCount(friends.length)}
+        {label}
       </span>
       <ul className="friend-orbit-list">
         {friends.map((friend, index) => {
@@ -65,7 +61,6 @@ export function FriendOrbit({
                   />
                 </span>
                 <span className="friend-label">
-                  <small>SATELLITE / {formatCount(index + 1)}</small>
                   <strong>{friend.title}</strong>
                   <span>{friend.relationship}</span>
                 </span>

@@ -1,17 +1,6 @@
 import { useEffect, useRef } from "react";
 import { ArrowDown } from "@phosphor-icons/react";
-import { PageCount } from "../components/PageCount";
 import { clamp, lerp, smoothstep } from "../lib/math";
-
-export type HeroState = "ready" | "fallback";
-
-interface IntroSectionProps {
-  onSettled: (mode: HeroState) => void;
-}
-
-interface IntroCanvasProps {
-  onSettled?: (mode: HeroState) => void;
-}
 
 interface HeroUniforms {
   crop: WebGLUniformLocation;
@@ -152,7 +141,7 @@ function createHeroProgram(gl: WebGL2RenderingContext) {
   return program;
 }
 
-function IntroCanvas({ onSettled }: IntroCanvasProps) {
+function IntroCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -175,7 +164,6 @@ function IntroCanvas({ onSettled }: IntroCanvasProps) {
 
     if (!gl || !maskContext) {
       media?.classList.add("webgl-failed");
-      onSettled?.("fallback");
       return undefined;
     }
 
@@ -191,18 +179,10 @@ function IntroCanvas({ onSettled }: IntroCanvasProps) {
     let imageTexture: WebGLTexture | null = null;
     let maskTexture: WebGLTexture | null = null;
     let uniforms: HeroUniforms | null = null;
-    let didSettle = false;
-
-    const settle = (mode: HeroState) => {
-      if (cancelled || didSettle) return;
-      didSettle = true;
-      onSettled?.(mode);
-    };
 
     const useFallback = (imageFailed = false) => {
       media?.classList.add("webgl-failed");
       if (imageFailed) media?.classList.add("hero-image-failed");
-      settle("fallback");
     };
 
     const uploadTexture = (texture: WebGLTexture, source: TexImageSource) => {
@@ -411,7 +391,6 @@ function IntroCanvas({ onSettled }: IntroCanvasProps) {
         ready = true;
         media?.classList.add("webgl-ready");
         update();
-        settle("ready");
       } catch (error) {
         console.warn("The accelerated hero could not start.", error);
         useFallback();
@@ -443,7 +422,7 @@ function IntroCanvas({ onSettled }: IntroCanvasProps) {
       if (maskTexture) gl.deleteTexture(maskTexture);
       if (program) gl.deleteProgram(program);
     };
-  }, [onSettled]);
+  }, []);
 
   return (
     <div className="intro-media" aria-hidden="true">
@@ -460,24 +439,22 @@ function IntroCanvas({ onSettled }: IntroCanvasProps) {
   );
 }
 
-export function IntroSection({ onSettled }: IntroSectionProps) {
+export function IntroSection() {
   return (
     <section className="intro-section" id="intro" aria-labelledby="intro-title">
       <div className="intro-stage">
-        <IntroCanvas onSettled={onSettled} />
+        <IntroCanvas />
         <h1 className="intro-semantic-title" id="intro-title">
           {HERO_COPY.full}
         </h1>
-        <p className="intro-index">TOKYO / 35.6812° N</p>
         <div className="intro-byline">
           <span>TSUTSUMIN</span>
           <p>そこらへんの情報系大学生。</p>
         </div>
         <div className="scroll-cue">
-          <span>SCROLL TO EXPAND</span>
+          <span>SCROLL</span>
           <ArrowDown size={17} />
         </div>
-        <PageCount current={1} />
       </div>
     </section>
   );

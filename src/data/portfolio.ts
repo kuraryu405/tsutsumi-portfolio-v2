@@ -17,8 +17,8 @@ export const works: Work[] = [
     imageWidth: 1696,
     imageHeight: 1230,
     imageWidths: [480, 960, 1600],
-    description: "自己紹介のために作ったポートフォリオ。",
-    detailCopy: "今の自分を、次の自分へ渡す。",
+    description: "自己紹介用に作ったポートフォリオサイト。",
+    detailCopy: "デザインから実装まで自分で手がけた自己紹介サイト。",
     type: "Web design / Development",
     year: "2024",
     focus: "50% 44%",
@@ -34,7 +34,7 @@ export const works: Work[] = [
     imageWidths: [480, 960, 1600, 2048],
     description:
       "友達との飲み会や合宿で、聞けなかったことを匿名で聞ける質問Webゲーム。",
-    detailCopy: "聞けなかったこと、化けて聞こう。",
+    detailCopy: "飲み会や合宿で、普段聞きにくいことを匿名で投げ合える質問Webゲーム。",
     type: "Web game / Full stack",
     year: "2024",
     focus: "50% 50%",
@@ -49,9 +49,9 @@ export const works: Work[] = [
     imageHeight: 909,
     imageWidths: [480, 960, 1600],
     description:
-      "URLを意味もなく長くする、日常を少しだけ不便にするためのWeb実験。",
-    detailCopy: "便利すぎる日常に、ひとつ無駄を。",
-    type: "Web experiment",
+      "URLを意味もなく長くするジョークWebアプリ。",
+    detailCopy: "短縮URLの逆で、URLを意味もなく引き伸ばすWebアプリ。",
+    type: "Web app",
     year: "2024",
     focus: "50% 50%",
   },
@@ -65,8 +65,8 @@ export const works: Work[] = [
     imageHeight: 909,
     imageWidths: [480, 960, 1600],
     description:
-      "INIAD生の学習支援として試験の模擬問題など学内からアクセスできる情報をもとオリジナル問題作成したサイトです。",
-    detailCopy: "解くほど、次に進みたくなる学習を。",
+      "学内からアクセスできる情報をもとに模擬問題を作成した、INIAD生向けの学習支援サイト。",
+    detailCopy: "試験対策の模擬問題など、学内情報をもとにオリジナル問題を作成したINIAD生向け学習支援サイト。",
     type: "Learning support",
     year: "2025",
     focus: "50% 48%",
@@ -81,8 +81,8 @@ export const works: Work[] = [
     imageHeight: 909,
     imageWidths: [480, 960, 1600],
     description:
-      "学内ハッカソンにてAI Agentを活用し、最優秀賞をいただいたWebアプリ。",
-    detailCopy: "選考を重ねるたびに、あなたを学習する就活パーソナルエージェント。",
+      "学内ハッカソンで最優秀賞を受賞した、AIエージェント活用の就活支援Webアプリ。",
+    detailCopy: "選考の記録をもとにサポートする、学内ハッカソン最優秀賞の就活支援Webアプリ。",
     type: "Web app / AI agent",
     year: "2026",
     focus: "50% 50%",
@@ -97,7 +97,7 @@ export const hobbies: Hobby[] = [
     imageWidths: [480, 960, 1600],
     title: "Photography",
     label: "PHOTOGRAPHY",
-    text: "光と空気ごと残せる写真が好き。次に狙っているのは1DX。",
+    text: "写真を撮るのが好き。次に狙っているカメラは1DX。",
   },
   {
     image: "/images/pc.webp",
@@ -106,7 +106,7 @@ export const hobbies: Hobby[] = [
     imageWidths: [480, 960, 1600, 2048],
     title: "Computers",
     label: "PC",
-    text: "自作PCはArch Linux。MacBookとVivoBookも、用途ごとに使い分ける。",
+    text: "自作PCはArch Linux。MacBookとVivoBookも用途ごとに使い分けている。",
   },
   {
     image: "/images/euphonium.webp",
@@ -115,7 +115,7 @@ export const hobbies: Hobby[] = [
     imageWidths: [480, 960],
     title: "Euphonium",
     label: "EUPHONIUM",
-    text: "大学の吹奏楽サークルで、低くて温かい音を鳴らしています。",
+    text: "大学の吹奏楽サークルでユーフォニアムを吹いている。",
   },
   {
     image: "/images/karaoke.webp",
@@ -124,7 +124,7 @@ export const hobbies: Hobby[] = [
     imageWidths: [480, 960, 1600, 2048],
     title: "Music",
     label: "KARAOKE",
-    text: "歌うことも、オルタナティブを聴くことも。時速36kmが好き。",
+    text: "歌うことも、オルタナティブを聴くことも好き。時速36kmをよく聴く。",
   },
 ];
 
@@ -137,7 +137,7 @@ export const affiliations: Affiliation[] = [
     imageWidth: 5000,
     imageHeight: 2831,
     imageWidths: [128, 256, 480],
-    description: "ガジェットを、使った言葉で伝える。",
+    description: "使ったガジェットのレビューを書くメディア。",
   },
   {
     id: "tgr",
@@ -147,7 +147,7 @@ export const affiliations: Affiliation[] = [
     imageWidth: 1024,
     imageHeight: 1024,
     imageWidths: [],
-    description: "学生同士で、つくる熱をつなぐ。",
+    description: "学生同士で制作・技術交流するコミュニティ。",
   },
   {
     id: "geeken",
@@ -157,7 +157,7 @@ export const affiliations: Affiliation[] = [
     imageWidth: 200,
     imageHeight: 200,
     imageWidths: [128, 200],
-    description: "大学の技術系サークルで動く。",
+    description: "大学で所属している技術系サークル。",
   },
 ];
 
@@ -179,7 +179,7 @@ export const mutualLinks: MutualLink[] = [
     orbit: { type: "affiliation", id: "geeken" },
     href: "https://me.tenelol.dev/",
     title: "Yuki Matsuda",
-    relationship: "FRIEND / ENGINEER",
+    relationship: "Engineer",
     image: "/images/yuki-matsuda-orbit.jpg",
     imageWidth: 180,
     imageHeight: 180,

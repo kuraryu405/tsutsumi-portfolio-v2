@@ -1,6 +1,5 @@
 import { useEffect, useRef } from "react";
 import { ArrowUpRight } from "@phosphor-icons/react";
-import { PageCount } from "../components/PageCount";
 import { ResponsiveImage } from "../components/ResponsiveImage";
 import { works } from "../data/portfolio";
 import { getOrbitCardWidth, getOrbitPosition } from "../lib/orbit";
@@ -57,14 +56,9 @@ export function WorksSection({ selected, setSelected, onOpen }: WorksSectionProp
       aria-labelledby="works-title"
     >
       <div className="section-topline">
-        <span>03 / SELECTED WORKS</span>
-        <span>MOVE + SELECT</span>
+        <span>WORKS</span>
       </div>
-      <h2 id="works-title">
-        つくったものは、
-        <br />
-        考えた跡。
-      </h2>
+      <h2 id="works-title">つくったもの</h2>
       <div
         className={`orbit-field ${density}${orbitWorks.length >= 6 ? " compact-orbit" : ""}`}
         ref={fieldRef}
@@ -74,8 +68,7 @@ export function WorksSection({ selected, setSelected, onOpen }: WorksSectionProp
         <div className="orbit-ring ring-one" aria-hidden="true" />
         <div className="orbit-ring ring-two" aria-hidden="true" />
         <div className="orbit-core" aria-hidden="true">
-          <span>{orbitWorks.length} BUILDS</span>
-          <small>SELECT A PROJECT</small>
+          <span>{orbitWorks.length} WORKS</span>
         </div>
         {orbitWorks.map((work, orbitIndex) => {
           const index = works.indexOf(work);
@@ -117,14 +110,15 @@ export function WorksSection({ selected, setSelected, onOpen }: WorksSectionProp
         })}
       </div>
       <div className="work-readout">
-        <span>ACTIVE / {String(selected + 1).padStart(2, "0")}</span>
+        <span>
+          {selectedWork.year} · {selectedWork.type}
+        </span>
         <strong>{selectedWork.title}</strong>
         <p>{selectedWork.description}</p>
         <button type="button" onClick={() => onOpen(selected)}>
-          VIEW PROJECT <ArrowUpRight size={18} weight="bold" />
+          詳細を見る <ArrowUpRight size={18} weight="bold" />
         </button>
       </div>
-      <PageCount current={3} />
     </section>
   );
 }

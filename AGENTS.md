@@ -9,7 +9,8 @@ When implementing from a selected generated mock, treat that image as the source
 ## Current visual direction
 
 - Rebuild the portfolio around one message per viewport, leaving deliberate negative space for motion.
-- Aim for an experimental, highly capable engineer aesthetic: oversized Japanese typography, black and warm-paper surfaces, restrained violet-to-coral accents, monospaced microcopy, and no glass cards or dashboard density.
+- Aim for an experimental, highly capable engineer aesthetic: oversized Japanese typography, black and warm-paper surfaces, restrained coral accents (no purple/violet accents, no purple glows, and no cursor-following ring), clean minimal section labels (no SF/HUD jargon, fake coordinates, or page-count clutter), and no glass cards or dashboard density.
+- Keep copy and section headings factual and natural rather than poetic AI-style copywriting, except for the user's own intro headline (“Beyond the period, a future yet unseen.”).
 - Use motion as navigation and storytelling, drawing from the selected Kinetic Type Stage, Magnetic Build Constellation, and Living Thesis concepts.
 - The intro's signature interaction is a scroll transition where imagery starts inside the headline letterforms and expands into the full background.
 - The intro headline copy is “Beyond the period, a future yet unseen.” Visually connect the word “period” to the closing “.” as one continuous typographic gesture.
@@ -26,7 +27,7 @@ When implementing from a selected generated mock, treat that image as the source
 - On mobile, show mutual links in a separate FRIENDS block after the Community cards instead of as orbiting satellites, and state the originating community as a relationship (for example, “GeeKenからつながった友人”) so it is not mistaken for affiliation.
 - Social link rows should not use leading sequence numbers or a colored vertical/inset accent bar; keep the subtle paper-dark tint and spacing response.
 - Keep the intro Morph GPU-composited and avoid full-resolution multi-canvas redraws during scroll. Prefer a small direct WebGL effect over adding Three.js when a scene graph is unnecessary.
-- When the hero needs preparation time, use only the short `INITIALIZING / TSUTSUMIN` to `READY` typography loader; never add fake progress or a forced minimum duration.
+- Do not use a terminal/boot-style loader overlay (`INITIALIZING / BOOT / READY`); rely on the hero's direct fallback rendering until WebGL is ready.
 - All supplied portfolio images and logos must remain authentic.
 - Keep motion playful but functional, with a reduced-motion fallback and responsive layouts that still communicate one idea at a time.
 
